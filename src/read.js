@@ -87,15 +87,47 @@ export const findPlan = ({ workspace, named }) => {
 /** Claude Code's folder name for a project: its path with each `/` and `.` as `-`. */
 export const claudeProjectNameOf = (workspace) => resolve(workspace).replace(/[/.\\:]/gu, '-');
 
+/**
+ * Where Claude Code keeps workflow transcripts under a `projects/` folder:
+ * `<project>/subagents/workflows/`, or one level deeper, under the session
+ * (`<project>/<session>/subagents/workflows/`). `only` names the one project
+ * folder to look in, or `null` for every one.
+ */
+const workflowRootsOf = ({ projects, only }) => {
+	if (!existsSync(projects)) {
+		return [];
+	}
+	const names = only === null ? readdirSync(projects) : [only],
+		roots = [];
+
+	for (const name of names) {
+		const folder = join(projects, name);
+
+		if (!existsSync(folder)) {
+			continue;
+		}
+		roots.push(join(folder, 'subagents', 'workflows'));
+		for (const session of readdirSync(folder)) {
+			if (existsSync(join(folder, session, 'subagents', 'workflows'))) {
+				roots.push(join(folder, session, 'subagents', 'workflows'));
+			}
+		}
+	}
+	return roots;
+};
+
 /** Every directory a run of this workspace may have written its transcripts to, newest first. */
 export const transcriptCandidatesOf = ({ workspace, env = process.env }) => {
 	// The host's own homes; the factory's container homes, which its makefile
 	// keeps beside workspace/ and mounts the project at the same path, so the
 	// project's folder name is the same inside and out; and a rehearsal's.
 	const project = claudeProjectNameOf(workspace),
+		claudeHomes = [env.CLAUDE_CONFIG_DIR ?? join(homedir(), '.claude'), join(workspace, '..', '.claude-home')],
 		roots = [
-			join(env.CLAUDE_CONFIG_DIR ?? join(homedir(), '.claude'), 'projects', project, 'subagents', 'workflows'),
-			join(workspace, '..', '.claude-home', 'projects', project, 'subagents', 'workflows'),
+			...claudeHomes.flatMap((home) => workflowRootsOf({ projects: join(home, 'projects'), only: project })),
+			// A home named for this café alone (CLAUDE_CONFIG_DIR set, as the demo kit's
+			// harness home is) may hold the project under the container's path for it.
+			...env.CLAUDE_CONFIG_DIR === undefined ? [] : workflowRootsOf({ projects: join(env.CLAUDE_CONFIG_DIR, 'projects'), only: null }),
 			join(env.COPILOT_HOME ?? join(homedir(), '.copilot'), 'factory-runs'),
 			join(workspace, '..', '.copilot-home', 'factory-runs'),
 			join(workspace, '.copilot-home', 'factory-runs')

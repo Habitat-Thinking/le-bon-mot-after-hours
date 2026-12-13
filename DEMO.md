@@ -122,6 +122,20 @@ home somewhere else, for instance), it says "Watching the record" and draws
 from the progress file alone, which the factory updates at each poll. Point it
 at the transcripts with `--transcripts <dir>` if you can reach them.
 
+## Beside a run of the agentic habitats demo kit
+
+The demo kit runs the factory in its own containers, keeps each harness's
+home under `~/demo-harness/`, and works in a copy under `~/demo-work/`. Point
+the café at the copy, and at the kit's homes:
+
+```zsh
+CLAUDE_CONFIG_DIR=~/demo-harness/claude COPILOT_HOME=~/demo-harness/copilot \
+  node bin/after-hours.js ~/demo-work/<the demo's copy> --open
+```
+
+The kit records progress every few seconds while its factory runs, so the
+record keeps up even where the transcripts can't be read.
+
 ## 3. A replay, for a talk
 
 Any finished run, played back from its record, with no factory running:

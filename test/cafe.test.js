@@ -199,3 +199,18 @@ describe('a workspace with no plan', () => {
 after(() => {
 	// Rehearsals live under the system's temporary directory; nothing to tidy in the repo.
 });
+
+describe('finding a run\'s transcripts', () => {
+	test('looks under a session folder too, and in every project of a café-only Claude home', async () => {
+		const { mkdirSync, writeFileSync } = await import('node:fs'),
+			{ transcriptCandidatesOf } = await import('../src/read.js'),
+			home = mkdtempSync(join(tmpdir(), 'after-hours-home-')),
+			run = join(home, 'projects', '-elsewhere-promote', 'session-1', 'subagents', 'workflows', 'wf_abc');
+
+		mkdirSync(run, { recursive: true });
+		writeFileSync(join(run, 'journal.jsonl'), '');
+		const found = transcriptCandidatesOf({ workspace: '/Users/someone/demo-work/promote', env: { CLAUDE_CONFIG_DIR: home, COPILOT_HOME: join(home, 'none') } });
+
+		assert.deepEqual(found.map((one) => one.run), ['wf_abc']);
+	});
+});
