@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Bon Mot, after hours</title>
+<link rel="stylesheet" href="cafe.css">
+</head>
+<body>
+<main id="room" aria-label="The café at night: a factory run as a lifecycle">
+	<svg id="cafe" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="cafe-title">
+		<title id="cafe-title">Le Bon Mot after hours: the factory's run, station by station</title>
+	</svg>
+
+	<header id="ledger">
+		<h1>Le Bon Mot, <em>after hours</em></h1>
+		<p id="strap">Not an assembly line: a lifecycle. A lamp burns where a person decides.</p>
+		<p id="run-line"></p>
+		<p id="badges"></p>
+	</header>
+
+	<aside id="legend" aria-label="How to read the café">
+		<p><span class="key lamp-key"></span> a lamp: a person decides here</p>
+		<p><span class="key glow-key"></span> a glow: an agent at work</p>
+		<p><span class="key ticket-key"></span> a ticket: one step of the plan</p>
+	</aside>
+
+	<section id="live" aria-live="polite"></section>
+	<p id="notes"></p>
+
+	<aside id="panel" hidden>
+		<button id="close" type="button" aria-label="Close">×</button>
+		<p class="panel-sdlc"></p>
+		<h2></h2>
+		<p class="panel-line"></p>
+		<div class="panel-body"></div>
+	</aside>
+</main>
+<script src="cafe.js"></script>
+</body>
+</html>

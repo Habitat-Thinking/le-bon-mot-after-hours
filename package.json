@@ -1,0 +1,22 @@
+{
+	"name": "le-bon-mot-after-hours",
+	"version": "0.1.0",
+	"description": "Watch the lights-on software factory work, drawn as Le Bon Mot at night: an agentic software development lifecycle, with a lamp wherever a person decides.",
+	"type": "module",
+	"license": "MIT",
+	"engines": {
+		"node": ">=22"
+	},
+	"bin": {
+		"after-hours": "bin/after-hours.js"
+	},
+	"scripts": {
+		"start": "node bin/after-hours.js",
+		"rehearse": "node rehearsal/rehearse.js",
+		"test": "node --test test/*.test.js"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Habitat-Thinking/le-bon-mot-after-hours.git"
+	}
+}

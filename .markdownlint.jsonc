@@ -1,0 +1,5 @@
+{
+  // Tables, commands and links run long; prose wraps by hand.
+  "MD013": { "code_blocks": false, "tables": false },
+  "MD033": false
+}
